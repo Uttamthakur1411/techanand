@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anand Kumar Soni | Professional Portfolio</title>
+    <link rel="stylesheet" href="Port.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="dark-mode">
+    <div class="bg-ultimate"></div>
+    <div class="particles"></div>
+    <header>
+        <div class="logo">AKS<span>.</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div id="theme-overlay"></div>
+<div id="theme-btn-new" onclick="toggleMyTheme()" style="cursor: pointer; font-size: 22px; padding: 5px 15px; display: inline-flex; align-items: center; justify-content: center; transition: 0.3s; user-select: none;">
+    <span id="theme-emoji">☀️</span>
+</div>
+<div id="google_translate_element" style="display:none;"></div>
+<div id="master-control" style="
+    position: fixed; 
+    top: 130px; 
+    right: 20px; 
+    z-index: 999999; 
+    background: rgba(15, 23, 42, 0.85); 
+    border: 1px solid rgba(96, 165, 250, 0.3); 
+    padding: 6px 12px; 
+    border-radius: 50px; 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+">
+    <div style="display: flex; align-items: center; gap: 6px; border-right: 1px solid rgba(255,255,255,0.1); padding-right: 12px;">
+        <span style="height: 8px; width: 8px; background: #22c55e; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #22c55e;"></span>
+        <span style="color: #22c55e; font-size: 10px; font-weight: 800; letter-spacing: 0.5px;">LIVE</span>
+    </div>
+    <div id="vibe-btn" onclick="toggleVibe()" style="cursor: pointer; display: flex; align-items: center; gap: 8px;">
+        <span id="vibe-dot" style="height: 6px; width: 6px; background: #60a5fa; border-radius: 50%;"></span>
+        <span id="vibe-text" style="color: #60a5fa; font-size: 10px; font-weight: 800; text-transform: uppercase;">VIBE OFF</span>
+    </div>
+</div>
+<audio id="vibe-player" preload="auto" loop title="Vibe Music">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+</audio>
+<script>
+function toggleVibe() {
+    const audio = document.getElementById('vibe-player');
+    const dot = document.getElementById('vibe-dot');
+    const text = document.getElementById('vibe-text');
+    const btnContainer = document.getElementById('vibe-btn');
+    if (audio.paused) {
+        audio.play().then(() => {
+            dot.style.background = "#fff";
+            text.style.color = "#fff";
+            text.innerHTML = "VIBE ON";
+            dot.style.boxShadow = "0 0 10px #fff";
+        }).catch(err => console.log("Click page first"));
+    } else {
+        audio.pause();
+        dot.style.background = "#60a5fa";
+        text.style.color = "#60a5fa";
+        text.innerHTML = "VIBE OFF";
+        dot.style.boxShadow = "none";
+    }
+}
+</script>
+<script>
+window.onload = function() {
+    const termInput = document.getElementById('final-input');
+    const termOutput = document.getElementById('text-output');
+    const displayBody = document.getElementById('display-body');
+    if (termInput) {
+        termInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                let cmd = this.value.toLowerCase().trim().replace(/[\\/]/g, '');
+                const userLine = document.createElement('p');
+                userLine.innerHTML = `<span style="color: #60a5fa">anand@soni:~$</span> ${this.value}`;
+                termOutput.appendChild(userLine);
+                const res = document.createElement('div');
+                res.style.margin = "5px 0 10px 0";
+                if (cmd === 'help') {
+                    res.innerHTML = `<p style="color: #facc15">Available: about, skills, projects, clear</p>`;
+                } else if (cmd === 'about') {
+                    res.innerHTML = `<p style="color: #fff">I am Anand Kumar Soni, a BCA student & Data Analyst from Lucknow.</p>`;
+                } else if (cmd === 'skills') {
+                    res.innerHTML = `<p style="color: #fff">Tech: Python, SQL, JavaScript, HTML, CSS.</p>`;
+                } else if (cmd === 'projects') {
+                    res.innerHTML = `<p style="color: #fff">Projects: DevSnap, Event Manager, Calculator.</p>`;
+                } else if (cmd === 'clear') {
+                    termOutput.innerHTML = '';
+                    this.value = '';
+                    return;
+                } else if (cmd !== "") {
+                    res.innerHTML = `<p style="color: #ef4444">Command not found: "${cmd}". Type 'help'.</p>`;
+                }
+                termOutput.appendChild(res);
+                this.value = '';
+                if(displayBody) displayBody.scrollTop = displayBody.scrollHeight;
+            }
+        });
+    }
+};
+</script>
+<script>
+function toggleMyTheme() {
+    const body = document.body;
+    const emoji = document.getElementById('theme-emoji');
+    body.classList.toggle('light-mode');
+    if (body.classList.contains('light-mode')) {
+        emoji.innerText = '🌙';
+        console.log("Light Mode ON");
+    } else {
+        emoji.innerText = '☀️';
+        console.log("Dark Mode ON");
+    }
+}
+</script>
+    </header>
+    <section id="home" class="home-container">
+        <div class="profile-side">
+            <div class="profile-img-container">
+<img src="Anand.png" alt="Anand Kumar Soni">          
+      <div class="img-bg-anim"></div>
+            </div>
+            <div style="max-width: 380px; margin: 10px auto; padding: 15px; text-align: center;">
+    <p style="
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-style: italic;
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1.5;
+        margin: 0;
+        letter-spacing: 0.3px;
+    ">
+        "I don't just analyze data, I solve business problems."
+    </p>
+</div>
+    <div class="social-links-centered">
+        <a href="https://github.com/AnandKumarSoni" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/anand-soni09" target="_blank"><i class="fab fa-linkedin"></i></a>
+         <a href="https://www.youtube.com/@anand.soni.16" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+</div>
+        <div class="home-text">
+            <div id="aks-wrapper" style="display: block !important; margin-bottom: 20px !important; padding: 0 !important; width: 100%;">
+    <h2 id="final-live-text" style="
+        font-family: 'Brush Script MT', cursive !important;
+        font-size: 50px !important;
+        color: #60a5fa !important;
+        text-shadow: 0 0 20px rgba(59, 130, 246, 0.8) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-style: italic !important;
+        display: inline-block !important;
+        line-height: 1.2 !important;
+    "></h2>
+</div>
+<style>
+    @media (max-width: 768px) {
+        #final-live-text { 
+            font-size: 32px !important; 
+        }
+        #aks-wrapper {
+            margin-bottom: 10px !important;
+        }
+    }
+</style>
+            <h2>Hello, I'm</h2>
+            <h1>Anand Kumar Soni</h1>   
+            <h3 class="typing-box">I am a <span id="typing" class="glow-text"></span></h3>
+            <p> Data Analyst passionate about building intelligent solutions.</p>
+            <div class="cta-btns">
+                <a href="Resumee_Anand.pdf" download class="btn">Download CV</a>
+                <a href="Resumee_Anand.pdf" target="_blank" class="btn outline">View CV</a>
+            </div>
+        </div>
+    </section>
+<a href="mailto:sonianandsoni@gmail.com" class="email-me-btn-custom">
+    <i class="fas fa-paper-plane"></i>
+    Email Me Now
+</a>
+<div class="projects-container">
+    </div>
+<section id="about" class="about-section">
+    <div class="container">
+        <h2 class="heading" data-aos="fade-down">About <span>Me</span></h2>
+        <div class="about-grid">
+            <div class="about-main-card" data-aos="zoom-in-right">
+                <div class="badge">Professional Developer</div>
+                <h3>Turning Vision into <span>Digital Reality</span></h3>
+                <p>
+                   Detail-oriented Data Analyst aspirant and BCA student with hands-on experience in SQL, Python, Excel, Power BI, and Data Visualization. Skilled in data cleaning, data analysis, dashboard creation, and statistical analysis. Seeking opportunities to apply data analytics and machine learning to solve real-world business problems.
+                </p>
+                <p>
+                    My expertise in **Machine Learning** and **OpenCV** allows me to create intelligent systems like real-time Face Recognition, while my backend skills ensure scalability and security.
+                </p>
+                <div class="skills-mini-tags">
+                    <span><i class="fab fa-python"></i> Python</span>
+                    <span><i class="fas fa-database"></i> SQL</span>
+                    <span><i class="fas fa-chart-line"></i> Data Analytics</span>
+                </div>
+            </div>
+            <div class="about-stats-container">
+                <div class="stat-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="stat-icon"><i class="fas fa-rocket"></i></div>
+                    <h4>7+</h4>
+                    <p>Live Projects</p>
+                </div>
+                <div class="stat-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="stat-icon"><i class="fas fa-brain"></i></div>
+                    <h4>AI</h4>
+                    <p>Integration</p>
+                </div>
+                <div class="stat-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+                    <h4>BCA</h4>
+                    <p>Education</p>
+                </div>
+                <div class="stat-card" data-aos="flip-left" data-aos-delay="400">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <h4>100%</h4>
+                    <p>Dedication</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<style>
+    @keyframes statusPulse {
+        0% { box-shadow: 0 0 0 0px rgba(34, 197, 94, 0.7); }
+        70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+        100% { box-shadow: 0 0 0 0px rgba(34, 197, 94, 0); }
+    }
+    .blinking-dot {
+        animation: statusPulse 1.5s infinite !important;
+    }
+</style>
+<div class="perf-indicator" id="perf-indicator" onclick="toggleStatus()" style="
+    position: fixed !important; 
+    top: 90px !important; 
+    right: 0 !important; 
+    z-index: 999999 !important;
+    background: rgba(10, 10, 10, 0.85) !important;
+    backdrop-filter: blur(10px) !important;
+    padding: 6px 12px !important;
+    border-radius: 8px 0 0 8px !important;
+    border: 1px solid rgba(34, 197, 94, 0.3) !important; /* Green Border */
+    cursor: pointer !important;
+    font-family: 'Fira Code', monospace !important;
+    transition: all 0.3s ease !important;
+    width: auto !important;
+    min-width: 100px !important;
+">
+  <div style="display: flex; align-items: center; gap: 6px; pointer-events: none;">
+    <span id="p-dot" class="blinking-dot" style="
+        width: 8px; 
+        height: 8px; 
+        background: #22c55e; 
+        border-radius: 50%; 
+        display: inline-block;
+    "></span>
+    <span style="font-size: 10px; font-weight: bold; letter-spacing: 0.5px; color: #22c55e !important;">
+        Site Status
+    </span>
+  </div>
+  <div id="p-body" style="display: none; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 6px;">
+    <div style="font-size: 9px; margin-bottom: 4px; color: #00ff41; white-space: nowrap;">🟢 Optimized</div>
+    <div style="font-size: 9px; margin-bottom: 4px; color: #3b82f6; white-space: nowrap;">⚡ 95 Score</div>
+    <div style="font-size: 9px; color: #f1c40f; white-space: nowrap;">🔒 Secure</div>
+  </div>
+</div>
+<div class="lang-switcher-wrapper">
+    <button class="lang-main-btn" onclick="toggleLangMenu()">
+        <i class="fas fa-globe"></i>
+    </button>
+    <div class="lang-menu" id="langMenu" style="display:none;">
+        <p style="color:white; margin-bottom:10px; font-size:14px;">Select Language</p>
+        <div id="google_translate_element"></div>
+        <hr style="border:0.1px solid #333; width:100%; margin:10px 0;">
+        <button onclick="triggerTranslation('hi')">
+            <img src="https://flagcdn.com/w20/in.png"> Hindi
+        </button>
+        <button onclick="triggerTranslation('en')">
+            <img src="https://flagcdn.com/w20/us.png"> English
+        </button>
+        <div id="lang-status" style="font-size:10px; margin-top:10px;">Checking...</div>
+    </div>
+</div>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script><div class="lang-wrapper" style="position:fixed; top:20px; left:20px; z-index:999999;">
+    <button onclick="openLang()" id="mainBtn" style="width:45px; height:45px; border-radius:50%; background:#3b82f6; color:white; border:none; cursor:pointer; font-size:20px;">
+        <i class="fas fa-globe"></i>
+    </button>
+    <div id="myMenu" style="display:none; position:absolute; top:55px; left:0; background:#111; padding:15px; border-radius:12px; width:180px; border:1px solid #333; flex-direction:column; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+        <p style="color:white; font-family:sans-serif; margin-bottom:10px;">Select Language:</p>
+        <div id="google_translate_element" style="opacity:0; height:0; overflow:hidden;"></div>
+        <button onclick="forceTranslate('hi')" style="background:#222; color:white; border:1px solid #444; padding:10px; border-radius:8px; cursor:pointer; margin-bottom:8px; width:100%; display:flex; align-items:center; gap:10px;">
+            <img src="https://flagcdn.com/w20/in.png"> Hindi (हिन्दी)
+        </button>
+        <button onclick="forceTranslate('en')" style="background:#222; color:white; border:1px solid #444; padding:10px; border-radius:8px; cursor:pointer; width:100%; display:flex; align-items:center; gap:10px;">
+            <img src="https://flagcdn.com/w20/us.png"> English
+        </button>
+        <div id="load-msg" style="color:yellow; font-size:10px; margin-top:10px; text-align:center;">Connecting...</div>
+    </div>
+</div>
+<script type="text/javascript">
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({pageLanguage: 'en', includedLanguages: 'hi,en', autoDisplay: false}, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<section id="education" class="edu-section container">
+    <div class="heading" data-aos="fade-up">
+        <h6>My <span>Education</span></h6>
+    </div>
+    <div class="edu-card-ultimate" data-aos="fade-up" data-aos-delay="200">
+        <div class="edu-card-content">
+            <div class="edu-header">
+                <div class="edu-logo">
+                    <img src="clg_pic.png" alt="College Logo" class="college-logo-img">
+                </div>
+                <div class="edu-text">
+                    <span class="edu-location"><i class="fas fa-map-marker-alt"></i> Lucknow, India</span>
+                    <h3>Goel Institute of Higher Studies Mahavidyalaya</h3>
+                </div>
+            </div>
+            <div class="edu-degree">
+                <h4>Bachelor of Computer Applications (B.C.A)</h4>
+                <span class="edu-date-badge">2023 - 2026</span>
+            </div>
+            <div class="edu-coursework-section">
+                <h5><i class="fas fa-book-open"></i> Relevant Coursework:</h5>
+                <ul class="aks-subjects-grid">
+                    <li data-aos="fade-up" data-aos-delay="400">Basics Of Data Structure</li>
+                    <li data-aos="fade-up" data-aos-delay="500">Introduction to Statistics</li>
+                    <li data-aos="fade-up" data-aos-delay="600">Python Programming</li>
+                    <li data-aos="fade-up" data-aos-delay="700">Fundamentals of Data Analytics</li>
+                    <li data-aos="fade-up" data-aos-delay="800">Artificial Intelligence / Machine Learning</li>
+                </ul>
+            </div>
+        </div>
+        <div class="edu-card-glow"></div>
+    </div>
+</section>
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true,
+    offset: 200,
+  });
+</script>
+
+<style>
+    :root {
+        --l-bg: #0d1117; /* Dark base */
+        --l-card: rgba(255, 255, 255, 0.04);
+        --l-text: #ffffff;
+        --l-accent: #3b82f6; 
+        --l-border: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Light Mode Toggle */
+    .light-mode {
+        --l-bg: #ffffff;
+        --l-card: #f1f5f9;
+        --l-text: #1e293b;
+        --l-accent: #2563eb;
+        --l-border: #e2e8f0;
+    }
+
+    /* --- Full Center Wrapper --- */
+    .lang-final-container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Horizontally center */
+        justify-content: center;
+        padding: 40px 0;
+        perspective: 1000px; /* 3D Depth */
+    }
+
+    .lang-label {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--l-accent);
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        opacity: 0.8;
+    }
+
+    /* --- Compact Grid --- */
+    .lang-mini-grid {
+        display: flex;
+        gap: 15px; 
+        justify-content: center;
+        padding: 0;
+        list-style: none;
+    }
+
+    /* --- Small 3D Box Design --- */
+    .lang-mini-grid li {
+        background: var(--l-card);
+        border: 1px solid var(--l-border);
+        padding: 12px 25px; /* Compact padding */
+        border-radius: 14px;
+        color: var(--l-text);
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transform-style: preserve-3d;
+        cursor: pointer;
+    }
+
+    /* --- Icon Styling --- */
+    .lang-mini-grid li i {
+        font-size: 16px;
+        color: var(--l-accent);
+    }
+
+    /* --- Professional 3D Hover --- */
+    .lang-mini-grid li:hover {
+        transform: translateY(-8px) rotateX(10deg) translateZ(15px);
+        border-color: var(--l-accent);
+        box-shadow: 0 15px 35px rgba(59, 130, 246, 0.2);
+        background: rgba(59, 130, 246, 0.05);
+    }
+
+    /* --- Mobile Responsive Fix --- */
+    @media (max-width: 480px) {
+        .lang-mini-grid {
+            flex-direction: column; /* Stack on small mobile */
+            align-items: center;
+        }
+        .lang-mini-grid li {
+            width: 160px; /* Uniform small width for mobile */
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="lang-final-container" data-aos="fade-up">
+    <div class="lang-label">Languages</div>
+    
+    <ul class="lang-mini-grid">
+        <li data-aos="zoom-in" data-aos-delay="200">
+            <i class="fas fa-globe-americas"></i> English
+        </li>
+        <li data-aos="zoom-in" data-aos-delay="400">
+            <i class="fas fa-language"></i> Hindi
+        </li>
+    </ul>
+</div>
+
+<style>
+    :root {
+        --bg-color: #0f172a;
+        --card-bg: #111827;
+        --text-color: #ffffff;
+        --border-color: #334155;
+    }
+    .light-mode {
+        --bg-color: #f8fafc;
+        --card-bg: #ffffff;
+        --text-color: #1e293b;
+        --border-color: #e2e8f0;
+    }
+    #data-lab-container {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: 0.3s;
+    }
+    .status-text { color: var(--text-color); font-size: 11px; margin-top: 8px; }
+</style>
+
+<div id="data-lab-container" style="max-width: 550px; width: 92%; margin: 15px auto; padding: 20px; border-radius: 15px; border: 1px solid var(--border-color); text-align: center;">
+    
+    <button onclick="document.body.classList.toggle('light-mode')" style="float: right; padding: 5px 10px; border-radius: 20px; cursor: pointer; font-size: 10px; background: #4CAF50; color: white; border: none;">🌓 Toggle Theme</button>
+
+    <h2 style="color: #4CAF50; font-size: 1.5rem; margin-top: 20px;">📊 Advanced Data Lab</h2>
+    <p style="font-size: 0.8rem; opacity: 0.8;">Upload CSV or PDF to Visualize</p>
+
+    <div style="margin: 20px 0; padding: 20px; border: 2px dashed #4CAF50; border-radius: 10px; background: var(--card-bg);">
+        <input type="file" id="fileInput" accept=".csv, .pdf, .txt" style="display: none;">
+        <label for="fileInput" style="cursor: pointer; padding: 10px 20px; background: #4CAF50; color: white; border-radius: 8px; font-weight: 600; display: inline-block;">📁 Browse File</label>
+        <div id="file-status" class="status-text">Supports CSV, TXT & PDF</div>
+    </div>
+
+    <div style="position: relative; height: 250px; width: 100%; background: var(--card-bg); border-radius: 10px; padding: 10px;">
+        <canvas id="advancedChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+<script>
+    let myChart = null;
+
+    document.getElementById('fileInput').addEventListener('change', async function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        
+        document.getElementById('file-status').innerText = "Processing: " + file.name;
+
+        if (file.type === "application/pdf") {
+            handlePDF(file);
+        } else {
+            handleCSV(file);
+        }
+    });
+
+    function handleCSV(file) {
+        Papa.parse(file, {
+            header: false,
+            skipEmptyLines: true,
+            complete: function(res) {
+                const labels = res.data.map(r => r[0]);
+                const values = res.data.map(r => parseFloat(r[1]) || 0);
+                updateChart(labels, values);
+            }
+        });
+    }
+
+    async function handlePDF(file) {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);
+        const mockLabels = ["Page 1", "Page 2", "Page 3"];
+        const mockValues = [pdfDoc.getPageCount() * 10, 45, 60]; 
+        updateChart(mockLabels, mockValues);
+    }
+
+    function updateChart(labels, values) {
+        const ctx = document.getElementById('advancedChart').getContext('2d');
+        if (myChart) myChart.destroy();
+
+        myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: '#4CAF50',
+                    barThickness: 15,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-color') } },
+                    x: { ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-color') } }
+                }
+            }
+        });
+    }
+</script><div style="max-width: 450px; margin: 20px auto; background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; color: #f8fafc; font-family: sans-serif; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+    
+    <div style="padding: 15px; border-bottom: 1px solid #1e293b; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-weight: bold; font-size: 13px; color: #10b981; letter-spacing: 0.5px;">TEACHING DATA LAB</span>
+        <span style="background: rgba(16, 185, 129, 0.1); color: #10b981; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: bold; border: 1px solid #10b981;">Avg SGPA: 8.7</span>
+    </div>
+
+    <div style="padding: 15px; background: rgba(255,255,255,0.02);">
+        <div style="display: flex; border-bottom: 1px solid #334155; padding-bottom: 8px; margin-bottom: 10px;">
+            <div style="flex: 1; font-size: 11px; font-weight: bold; color: #94a3b8; text-transform: uppercase;">Before</div>
+            <div style="flex: 1; font-size: 11px; font-weight: bold; color: #10b981; text-transform: uppercase; text-align: right;">After</div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+            <div style="font-size: 13px;">Low Sales</div>
+            <div style="font-size: 15px; font-weight: 900; color: #10b981; text-align: right;">25% Growth</div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+            <div style="font-size: 13px;">Poor Retention</div>
+            <div style="font-size: 13px; font-weight: 900; color: #10b981; text-align: right; text-transform: uppercase;">Improved Engagement</div>
+        </div>
+    </div>
+
+    <div style="padding: 12px 15px; background: #1e293b; display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 16px;">💡</span>
+        <span style="font-weight: 800; font-size: 13px; letter-spacing: 0.5px;">NUMBERS = TRUST</span>
+    </div>
+
+    <div style="padding: 15px; font-size: 11px; line-height: 1.5; color: #94a3b8; border-top: 1px solid #334155;">
+        <strong style="color: #10b981; display: block; margin-bottom: 4px;">RECRUITER NOTE:</strong>
+        "I don't just analyze data, I solve business problems."
+    </div>
+</div>
+
+
+
+<div style="width: 300px; margin: auto; text-align: center; font-family: sans-serif;">
+    <h3>Academic Performance (Up to Sem 5)</h3>
+    <canvas id="sgpaChart"></canvas>
+    <p style="margin-top: 10px; font-weight: bold; color: #4CAF50;">Average SGPA: 8.7</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const ctx = document.getElementById('sgpaChart').getContext('2d');
+    const sgpaChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Scored SGPA', 'Remaining'],
+            datasets: [{
+                data: [8.7, 1.3],
+                backgroundColor: [
+                    '#4CAF50',
+                    '#E0E0E0'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.label + ': ' + context.raw;
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+
+<style>
+    /* Theme Variables */
+    :root {
+        --bg-card: #0d1117;
+        --bg-item: rgba(255, 255, 255, 0.03);
+        --text-main: #ffffff;
+        --text-sub: #94a3b8;
+        --border-color: rgba(255, 255, 255, 0.1);
+        --accent-green: #10b981;
+        --accent-red: #ef4444;
+    }
+
+    /* Light Mode Variables (Toggle ON) */
+    .light-mode {
+        --bg-card: #ffffff;
+        --bg-item: #f1f5f9;
+        --text-main: #1e293b;
+        --text-sub: #64748b;
+        --border-color: #e2e8f0;
+        --accent-green: #059669;
+        --accent-red: #dc2626;
+    }
+
+    .skills-perspective {
+        perspective: 1200px;
+        max-width: 400px;
+        margin: 20px auto;
+        font-family: -apple-system, sans-serif;
+    }
+
+    .card {
+        background: var(--bg-card);
+        border: 1.5px solid var(--border-color);
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 20px;
+        transform-style: preserve-3d;
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        color: var(--text-main);
+    }
+
+    .card:hover { 
+        transform: rotateY(10deg) rotateX(2deg) scale(1.02);
+        box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    }
+
+    .skill-item {
+        background: var(--bg-item);
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        margin-bottom: 12px;
+    }
+
+    .experience-box {
+        background: linear-gradient(135deg, var(--accent-green), transparent);
+        border: 2px solid var(--accent-green);
+        padding: 15px;
+        border-radius: 12px;
+        position: relative;
+    }
+
+    /* FIXED: HT CLASSES Badge */
+    .badge-ht {
+        font-size: 9px; 
+        background: #10b981; /* Fix Green Background */
+        color: #000000;      /* Fix Black Text */
+        padding: 3px 8px; 
+        border-radius: 4px; 
+        font-weight: 900;
+        text-transform: uppercase;
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+    }
+</style>
+
+<div class="skills-perspective">
+    <div class="card">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+            <span style="font-size: 22px;">🚀</span>
+            <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: var(--accent-green); text-transform: uppercase;">Core Strengths</h3>
+        </div>
+
+        <div class="skill-item">
+            <div style="font-weight: 700; font-size: 14px;">Leadership Quality</div>
+            <div style="font-size: 11px; color: var(--text-sub);">Drives team results and growth.</div>
+        </div>
+
+        <div class="skill-item">
+            <div style="font-weight: 700; font-size: 14px;">Public Speaking</div>
+            <div style="font-size: 11px; color: var(--text-sub);">Confident communication skills.</div>
+        </div>
+
+        <div class="experience-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span style="font-weight: 800; font-size: 14px;">Educator (4+ Years)</span>
+                <span class="badge-ht">HT CLASSES</span>
+            </div>
+            <div style="font-size: 11px; line-height: 1.4; opacity: 0.9;">Concept-based learning specialist.</div>
+        </div>
+        
+        <div class="skill-item" style="margin-top:12px;">
+            <div style="font-weight: 700; font-size: 14px;">Facing Challenges</div>
+            <div style="font-size: 11px; color: var(--text-sub);">Thrives in new environments.</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+            <span style="font-size: 22px;">⚖️</span>
+            <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: var(--accent-red); text-transform: uppercase;">Growth Areas</h3>
+        </div>
+        
+        <div style="background: var(--bg-item); padding: 15px; border-radius: 12px; border: 1.5px solid rgba(239, 68, 68, 0.2); border-left: 5px solid var(--accent-red);">
+            <div style="font-size: 13px; color: var(--text-main); line-height: 1.6; font-style: italic;">
+                "I am very <strong style="color: var(--accent-red);">detail-oriented</strong>, ensuring perfection in every task."
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<section id="achievements" class="achievements-section container">
+    <div class="heading" data-aos="fade-down">
+        <h6>My <span>Achievements</span> 🏆</h6>
+    </div>
+    <div class="achievements-grid">
+        <div class="ach-card" data-aos="fade-right" data-aos-delay="200">
+            <div class="ach-icon"><i class="fas fa-briefcase"></i></div>
+            <div class="ach-info">
+                <h3>Virtual Internship</h3>
+                <p>Data Analytics with <strong>Deloitte</strong> (2025)</p>
+            </div>
+        </div>
+        <div class="ach-card" data-aos="fade-left" data-aos-delay="300">
+            <div class="ach-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="ach-info">
+                <h3>Academic Excellence</h3>
+                <p>Maintained consistent <strong>8.58 SGPA</strong> across 4 semesters of BCA</p>
+            </div>
+        </div>
+        <div class="ach-card" data-aos="fade-right" data-aos-delay="400">
+            <div class="ach-icon"><i class="fab fa-google"></i></div>
+            <div class="ach-info">
+                <h3>Gemini AI Certification</h3>
+                <p>Certified by <strong>Google</strong> (September 2025)</p>
+            </div>
+        </div>
+        <div class="ach-card highlight-card" data-aos="zoom-in" data-aos-delay="500">
+            <div class="ach-icon"><i class="fab fa-python"></i></div>
+            <div class="ach-info">
+                <h3>Python Mastery</h3>
+                <p>Advanced expertise in <strong>Django, Pandas, & NumPy</strong></p>
+            </div>
+        </div>
+        <div class="ach-card" data-aos="fade-left" data-aos-delay="600">
+            <div class="ach-icon"><i class="fas fa-certificate"></i></div>
+            <div class="ach-info">
+                <h3>Core Certifications</h3>
+                <p>Data Science & AI from <strong>Microsoft & Pinnacles Lab</strong></p>
+            </div>
+        </div>
+    </div>
+</section>
+<div style="max-width: 550px; margin: 20px auto; font-family: sans-serif; background: #0f172a; padding: 25px; border-radius: 15px; border: 1px solid #1e293b; color: white; text-align: center;">
+    <h3 style="color: #60a5fa; margin-bottom: 20px;">📸 DevSnap (Instant)</h3>
+    <div style="margin-bottom: 20px;">
+        <button onclick="makeSnap()" style="padding: 12px 25px; background: #22c55e; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);">
+            🚀 GENERATE SNAP
+        </button>
+    </div>
+    <div id="final-capture" style="padding: 40px; background: linear-gradient(45deg, #3b82f6, #9333ea); border-radius: 12px; display: inline-block; width: 100%; box-sizing: border-box;">
+        <div style="background: #000; border-radius: 12px; padding: 25px; text-align: left; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); overflow: hidden;">
+            <div style="display: flex; gap: 8px; margin-bottom: 15px;">
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56;"></div>
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e;"></div>
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f;"></div>
+            </div>
+            <pre contenteditable="true" spellcheck="false" id="code-input" style="margin: 0; color: #fff; font-family: 'Consolas', monospace; outline: none; font-size: 15px; white-space: pre-wrap; word-wrap: break-word;">
+// Luckow Metro Logic
+const fare = 20;
+console.log("Welcome to Lucknow!");
+            </pre>
+        </div>
+    </div>
+</div>
+<style>
+    :root {
+        --metro-bg: #1e293b;
+        --metro-text: #ffffff;
+        --metro-border: #334155;
+        --metro-input: #0f172a;
+    }
+    body.light-mode .metro-card {
+        --metro-bg: #ffffff;
+        --metro-text: #1e293b;
+        --metro-border: #e2e8f0;
+        --metro-input: #f8fafc;
+    }
+    .metro-card {
+        background: var(--metro-bg);
+        color: var(--metro-text);
+        border: 1px solid var(--metro-border);
+        padding: 20px;
+        border-radius: 16px;
+        width: 100%;
+        max-width: 400px;
+        margin: 20px auto;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    @media (max-width: 480px) {
+        .metro-card {
+            max-width: 95%;
+            padding: 15px;
+        }
+        .metro-card h3 { font-size: 18px; }
+    }
+    .metro-select {
+        width: 100%;
+        padding: 12px;
+        background: var(--metro-input);
+        color: var(--metro-text);
+        border: 1px solid var(--metro-border);
+        border-radius: 8px;
+        margin-top: 5px;
+        outline: none;
+        appearance: none;
+    }
+    .find-btn {
+        width: 100%;
+        padding: 14px;
+        background: #facc15;
+        color: #000;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        margin-top: 15px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+    .find-btn:hover { background: #eab308; }
+</style>
+<div class="metro-card">
+    <h3 style="margin-top:0;"><i class="fas fa-train" style="color:#facc15;"></i> Lucknow Metro Route</h3>
+    <div style="margin-bottom:15px; text-align:left;">
+        <label style="font-size:11px; opacity:0.7; font-weight:bold;">FROM STATION</label>
+        <select id="startNode" class="metro-select"></select>
+    </div>
+    <div style="margin-bottom:15px; text-align:left;">
+        <label style="font-size:11px; opacity:0.7; font-weight:bold;">TO STATION</label>
+        <select id="endNode" class="metro-select"></select>
+    </div>
+    <button onclick="calculateMetro()" class="find-btn">GET ROUTE INFO</button>
+    <div id="route-box" style="display:none; margin-top:20px; padding:15px; border-radius:10px; background:rgba(250,204,21,0.1); border-left:5px solid #facc15;">
+        <div id="r-stat" style="font-size:14px;"></div>
+        <div id="r-fare" style="font-size:20px; font-weight:bold; margin:5px 0; color:#facc15;"></div>
+        <div id="r-time" style="font-size:12px; opacity:0.8;"></div>
+    </div>
+</div>
+
+<script>
+    const stations = [
+        "CCS Airport", "Amausi", "Transport Nagar", "Krishna Nagar", 
+        "Singar Nagar", "Alambagh", "Alambagh Bus Stand", "Mawiaiya", 
+        "Durgapuri", "Charbagh", "Hussain Ganj", "Sachivalaya", 
+        "Hazratganj", "KD Singh Babu Stadium", "University", "IT College", 
+        "Badshahnagar", "Lekhraj Market", "Bhootnath Market", "Indira Nagar", "Munshipulia"
+    ];
+    (function() {
+        const s1 = document.getElementById('startNode');
+        const s2 = document.getElementById('endNode');
+        let options = stations.map(st => `<option value="${st}">${st}</option>`).join('');
+        s1.innerHTML = options;
+        s2.innerHTML = options;
+    })();
+    function calculateMetro() {
+        const s = stations.indexOf(document.getElementById('startNode').value);
+        const e = stations.indexOf(document.getElementById('endNode').value);
+        if (s === e) { alert("Bhai, wahin khade ho jahan jana hai!"); return; }
+        const diff = Math.abs(s - e);
+        let fare = diff <= 1 ? 10 : diff <= 5 ? 20 : diff <= 9 ? 30 : diff <= 13 ? 40 : diff <= 17 ? 50 : 60;
+        document.getElementById('route-box').style.display = "block";
+        document.getElementById('r-stat').innerText = "Stations: " + diff;
+        document.getElementById('r-fare').innerText = "Fare: ₹" + fare;
+        document.getElementById('r-time').innerText = "Approx Time: " + (diff * 2) + " mins";
+    }
+</script>
+<div id="ai-widget-container">
+    <div id="ai-open-btn" onclick="toggleChat()">
+        <img src="https://cdn-icons-png.flaticon.com/512/2040/2040946.png" alt="AI">
+    </div>
+    <div id="chat-window" class="chat-hidden">
+        <div class="chat-header">
+            <div class="header-info">
+                <span class="status-dot"></span>
+                <div>
+                    <h4>Anand AI Assistant</h4>
+                    <p>Online</p>
+                </div>
+            </div>
+            <button class="close-btn" onclick="toggleChat()">×</button>
+        </div>
+        <div class="chat-body" id="chat-content">
+            <div class="bot-msg">Hi 👋 I am Anand AI Assistant. Ask me anything!</div>
+        </div>
+        <div class="chat-footer">
+            <div class="input-row">
+                <input type="text" id="user-input" placeholder="Type email, phone, location..." onkeypress="handleEnter(event)">
+                <button id="send-btn" onclick="processChat()">Send</button>
+            </div>
+            <a href="https://wa.me/6386929155" target="_blank" class="wa-btn">
+                Open in WhatsApp
+            </a>
+        </div>
+    </div>
+</div>
+<div id="voice-nav-pill" style="position: fixed; top: 15px; right: 15px; z-index: 999999;">
+    <div style="display: flex; align-items: center; background: rgba(10, 15, 30, 0.95); border: 1.5px solid #3b82f6; padding: 4px 8px; border-radius: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.4); backdrop-filter: blur(5px);">
+        <span id="v-status-text" style="color: #60a5fa; font-family: 'Segoe UI', sans-serif; font-size: 10px; font-weight: bold; margin-right: 8px; display: none; text-transform: uppercase;">Listening</span>
+        <button onclick="activateJarvis()" id="v-mic-btn" style="width: 30px; height: 30px; border-radius: 50%; border: none; background: #3b82f6; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s;">
+            <i class="fas fa-microphone" style="font-size: 13px;"></i>
+        </button>
+    </div>
+</div>
+<style>
+    .mic-pulse-red {
+        background: #ef4444 !important;
+        animation: pulse-mini 1s infinite;
+    }
+    @keyframes pulse-mini {
+        0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+        70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+</style><div id="voice-nav-pill" style="position: fixed; top: 15px; right: 15px; z-index: 999999;">
+    <div style="display: flex; align-items: center; background: #0a0f1e; border: 2px solid #3b82f6; padding: 5px 10px; border-radius: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.5);">
+        <span id="v-status" style="color: #60a5fa; font-family: sans-serif; font-size: 11px; font-weight: bold; margin-right: 10px; display: none;">LISTENING...</span>
+        <button onclick="startJarvis()" id="v-btn" style="width: 30px; height: 30px; border-radius: 50%; border: none; background: #3b82f6; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.4s;">
+            <i class="fas fa-microphone" style="font-size: 14px;"></i>
+        </button>
+    </div>
+</div>
+<style>
+    .mic-on {
+        background: #ef4444 !important;
+        animation: pulse-ring 1s infinite;
+    }
+    @keyframes pulse-ring {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+        70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+</style>
+    <section id="skills" class="skills-section">
+        <h4 class="heading">Technical <span>Skills</span></h4>
+        <div class="skills-grid">
+            <div class="skill-card">Python & Machine Learning</div>
+            <div class="skill-card">OpenCV & Face Detection</div>
+            <div class="skill-card">SQL & Database Management</div>
+            <div class="skill-card">Power BI & Data Analytics</div>
+            <div class="skill-card">HTML, CSS & JavaScript</div>
+            <div class="skill-card">Django/Flask (Python Backend)</div>
+        </div>
+    </section>
+
+    <div style="
+    max-width: 380px; 
+    margin: 15px auto; 
+    background: #0d1117; 
+    border: 1px solid rgba(255, 255, 255, 0.08); 
+    border-radius: 16px; 
+    font-family: -apple-system, system-ui, sans-serif; 
+    color: #ffffff; 
+    overflow: hidden; 
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+">
+    <div style="padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+        <span style="font-size: 10px; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px;">Freelance Case Study</span>
+        <span style="font-size: 10px; color: #484f58;">#2026-AS</span>
+    </div>
+
+    <div style="padding: 18px;">
+        <h2 style="margin: 0 0 8px 0; font-size: 19px; font-weight: 800;">10x Engagement Portfolio</h2>
+        <p style="margin: 0 0 18px 0; font-size: 12px; color: #8b949e; line-height: 1.5; font-style: italic;">
+            "Standard PDF ke muqable 10x zyada recruiter impact."
+        </p>
+
+        <div style="
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.1) 0%, rgba(1, 4, 9, 0.2) 100%); 
+            border: 1px solid rgba(16, 185, 129, 0.3); 
+            border-radius: 12px; 
+            padding: 15px; 
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        ">
+            <div>
+                <div style="font-size: 9px; color: #34d399; font-weight: 800; text-transform: uppercase; margin-bottom: 4px;">🔥 Ability Score:</div>
+                <div style="font-size: 24px; font-weight: 900; color: #ffffff;">10X IMPACT</div>
+            </div>
+            <div style="display: flex; align-items: flex-end; gap: 3px; height: 20px;">
+                <div style="width: 4px; height: 50%; background: rgba(52, 211, 153, 0.4); border-radius: 10px;"></div>
+                <div style="width: 4px; height: 100%; background: #34d399; border-radius: 10px; box-shadow: 0 0 8px #34d399;"></div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <div style="font-size: 9px; color: #484f58; font-weight: 700; text-transform: uppercase;">Charges:</div>
+                <div style="font-size: 20px; font-weight: 800; color: #ffffff;">₹5,200 <span style="font-size: 11px; color: #484f58; font-weight: 600;">(Fixed)</span></div>
+            </div>
+            
+            <div style="
+                background: #10b981; 
+                color: #000; 
+                padding: 6px 14px; 
+                border-radius: 8px; 
+                font-size: 10px; 
+                font-weight: 800;
+                box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+            ">COMPLETED</div>
+        </div>
+    </div>
+
+    <div style="padding: 12px; background: rgba(0, 0, 0, 0.3); text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+        <p style="font-size: 12px; color: #f0f6fc; font-weight: 600; margin: 0; opacity: 0.8;">
+            "I solve business problems."
+        </p>
+    </div>
+</div>
+    <section id="projects" class="projects-section">
+        <h2 class="heading">My <span>Projects</span></h2>
+        <div class="projects-container">
+            <div class="project-box">
+                <h3>1. Fake News Detection</h3>
+                <p>Using Machine Learning to identify misinformation with high accuracy.</p>
+            </div>
+            <div class="project-box">
+                <h3>2. LiveDoc (Online Video Conf.)</h3>
+                <p>A real-time video conferencing platform built during Python training.</p>
+            </div>
+            <div class="project-box">
+                <h3>3. Face Detection System</h3>
+                <p>Advanced system using Python and OpenCV for real-time recognition.</p>
+            </div>
+            <div class="project-box">
+                <h3>4. Carelytics Platform</h3>
+                <p>Health data analytics dashboard using Python, SQL, and Power BI.</p>
+            </div>
+            <div class="project-box">
+                <h3>5. Mirical Software</h3>
+                <p>Intelligent AI face recognition attendance system for monitoring.</p>
+            </div>
+            <div class="project-box">
+                <h3>6. Sales Dashboard</h3>
+                <p>Interactive data visualization in Power BI for business insights.</p>
+            </div>
+            <div class="project-box">
+                <h3>7. Student Analysis</h3>
+                <p>Performance and placement analysis using data science techniques.</p>
+            </div>
+        </div>
+    </section>
+
+<section class="res-container">
+    <div id="res-card-active" class="res-card-outer reveal">
+        
+        <div class="glow-overlay"></div>
+        
+        <div class="res-card-inner">
+            <div class="res-badge pulse-badge">Technical Research Paper</div>
+            
+            <div class="res-content">
+                <h2 class="res-title reveal-item">Role of Blockchain in Data Analytics for Secure Data Processing</h2>
+                
+                <p class="res-statement reveal-item">
+                    I have conducted comprehensive research on leveraging <span class="highlight">Blockchain Technology</span> to enhance data analytics by ensuring maximum integrity, transparency, and security. My study specifically explores how decentralized ledgers prevent manipulation, making analytics results significantly more trustworthy.
+                </p>
+
+                <div class="res-divider reveal-item"></div>
+
+                <h4 class="sub-heading reveal-item">Key Research Concepts Focus</h4>
+                <div class="concepts-flex">
+                    <div class="concept-item reveal-item-delayed">Blockchain Fundamentals</div>
+                    <div class="concept-item reveal-item-delayed">Decentralized Storage</div>
+                    <div class="concept-item reveal-item-delayed">Data Security in Analytics</div>
+                    <div class="concept-item reveal-item-delayed">Transparent Data Sharing</div>
+                    <div class="concept-item reveal-item-delayed">Smart Contract for automated data Validation</div>
+                </div>
+
+                <div class="status-box reveal-item">
+                    <div class="pulse"></div>
+                    <span>Status: In Progress for Academic Publication</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --red: #ff3131;
+        --darker: #080808;
+        --glass: rgba(255, 255, 255, 0.02);
+        --text-color: #ddd;
+    }
+
+    .res-container {
+        background: var(--darker);
+        padding: 80px 20px;
+        display: flex;
+        justify-content: center;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    /* OUTER BOX: Floating & Reveal */
+    .res-card-outer {
+        max-width: 850px;
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 49, 49, 0.1);
+        transition: 0.5s ease;
+        opacity: 0;
+        transform: translateY(30px);
+        
+        /* Box Animation 1: Subtle continuous float */
+        animation: box-float 6s ease-in-out infinite;
+    }
+
+    /* Box Reveal on Scroll (Internal logic) */
+    .res-card-outer.revealed {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Box Animation 2: The mouse-following glow overlay */
+    .glow-overlay {
+        position: absolute;
+        width: 100%; height: 100%;
+        top: 0; left: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+        opacity: 0;
+        background: radial-gradient(circle 300px at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(255, 49, 49, 0.15), transparent 70%);
+    }
+
+    /* Inner box: Card visual structure */
+    .res-card-inner {
+        background: var(--glass);
+        padding: 40px;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(12px);
+        transition: background 0.3s;
+    }
+
+    /* Cursor Interaction Hover states for box */
+    .res-card-outer:hover {
+        border-color: var(--red);
+        box-shadow: 0 10px 50px rgba(255, 49, 49, 0.2);
+    }
+    .res-card-outer:hover .glow-overlay { opacity: 1; }
+    .res-card-outer:hover .res-card-inner { background: rgba(255, 255, 255, 0.03); }
+
+    /* Internal Item Reveal Logic (Same as before) */
+    .res-badge { position: absolute; top: 20px; right: 40px; background: var(--red); color: #000; padding: 6px 14px; font-size: 11px; font-weight: 800; text-transform: uppercase; border-radius: 6px; letter-spacing: 1px; transition: 0.3s; z-index: 2; float: right;}
+    .pulse-badge { animation: badge-pulse 2s infinite; }
+
+    .res-title { font-size: 34px; font-weight: 800; color: #fff; margin-bottom: 25px; line-height: 1.2; transition: 0.3s; cursor: default; position: relative; z-index: 2; float: left;}
+    .res-title:hover { color: var(--red); text-shadow: 0 0 10px var(--red); }
+    .res-statement { font-size: 16px; line-height: 1.8; color: var(--text-color); margin-bottom: 35px; position: relative; z-index: 2; clear: both;}
+    .highlight { color: var(--red); font-weight: 600; text-shadow: 0 0 5px var(--red); }
+
+    .res-divider { height: 2px; background: linear-gradient(90deg, var(--red) 0%, transparent 100%); margin-bottom: 35px; width: 0%; transition: width 1s ease-in-out 0.5s; }
+    .res-card-outer.revealed .res-divider { width: 100%; }
+
+    .sub-heading { color: #888; text-transform: uppercase; font-size: 12px; letter-spacing: 2px; margin-bottom: 20px; position: relative; z-index: 2; }
+    .concepts-flex { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; position: relative; z-index: 2; }
+    .concept-item { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); padding: 10px 18px; border-radius: 12px; font-size: 14px; color: var(--text-color); transition: all 0.3s ease, border-color 0.3s ease; opacity: 0; transform: translateY(20px); }
+    .concept-item:hover { background: rgba(255, 49, 49, 0.1); color: #fff; border-color: var(--red); transform: scale(1.05); }
+
+    /* Staggered Delay for concept items (Internal content) */
+    .res-card-outer.revealed .reveal-item-delayed:nth-child(1) { transition: all 0.5s ease 0.8s; opacity: 1; transform: translateY(0); }
+    .res-card-outer.revealed .reveal-item-delayed:nth-child(2) { transition: all 0.5s ease 0.9s; opacity: 1; transform: translateY(0); }
+    .res-card-outer.revealed .reveal-item-delayed:nth-child(3) { transition: all 0.5s ease 1.0s; opacity: 1; transform: translateY(0); }
+    .res-card-outer.revealed .reveal-item-delayed:nth-child(4) { transition: all 0.5s ease 1.1s; opacity: 1; transform: translateY(0); }
+    .res-card-outer.revealed .reveal-item-delayed:nth-child(5) { transition: all 0.5s ease 1.2s; opacity: 1; transform: translateY(0); }
+
+    .status-box { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #555; letter-spacing: 1px; text-transform: uppercase; position: relative; z-index: 2; }
+    .pulse { width: 10px; height: 10px; background: var(--red); border-radius: 50%; box-shadow: 0 0 10px var(--red); animation: pulse-dot 1.5s infinite; }
+
+    /* Reveal Item internal logic */
+    .reveal-item { opacity: 0; transform: translateY(20px); }
+    .res-card-outer.revealed .reveal-item { animation: fade-in-up 0.8s forwards ease; }
+    /* Delay logic */
+    .res-card-outer.revealed .res-title { animation-delay: 0.2s; }
+    .res-card-outer.revealed .res-statement { animation-delay: 0.4s; }
+    .res-card-outer.revealed .res-divider { animation-delay: 0.6s; }
+    .res-card-outer.revealed .sub-heading { animation-delay: 0.7s; }
+    .res-card-outer.revealed .status-box { animation-delay: 1.4s; }
+
+    /* Keyframe Animations */
+    @keyframes box-float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-5px) rotate(0.2deg); }
+    }
+    @keyframes badge-pulse {
+        0%, 100% { box-shadow: 0 0 5px rgba(255, 49, 49, 0.2); }
+        50% { box-shadow: 0 0 20px rgba(255, 49, 49, 0.7); }
+    }
+    @keyframes pulse-dot {
+        0%, 100% { box-shadow: 0 0 2px var(--red); transform: scale(1); }
+        50% { box-shadow: 0 0 15px var(--red); transform: scale(1.3); }
+    }
+    @keyframes fade-in-up {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 600px) {
+        .res-title { font-size: 26px; }
+        .res-card-inner { padding: 30px; }
+        .res-badge { position: relative; top: 0; right: 0; margin-bottom: 20px; float: right; }
+        .res-statement { clear: both; }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const revealCard = document.querySelector(".res-card-outer");
+        
+        // --- Animation 1: Scroll Trigger Reveal ---
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("revealed");
+                        observer.unobserve(entry.target); // Trigger only once
+                    }
+                });
+            },
+            { threshold: 0.3 } // Triggers when 30% of card is visible
+        );
+        observer.observe(revealCard);
+
+        // --- Animation 2: Cursor Glow Trail Effect (Box Animation) ---
+        revealCard.addEventListener('mousemove', (e) => {
+            const rect = revealCard.getBoundingClientRect();
+            const x = e.clientX - rect.left; // Mouse position inside box
+            const y = e.clientY - rect.top;
+
+            // Setting CSS custom variables for background gradient
+            revealCard.style.setProperty('--mouse-x', `${x}px`);
+            revealCard.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+</script>
+
+<section id="architecture" class="arch-section" data-aos="fade-up">
+    <div class="heading">
+        <h4>System <span>Architecture</span> 📊</h4>
+    </div>
+    <div class="arch-container">
+        <div class="flow-step">
+            <i class="fas fa-user"></i>
+            <p>User</p>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-long-arrow-alt-right"></i></div>
+        <div class="flow-step highlight">
+            <i class="fas fa-desktop"></i>
+            <p>Frontend (UI)</p>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-long-arrow-alt-right"></i></div>
+        <div class="flow-step">
+            <i class="fas fa-server"></i>
+            <p>API / Logic</p>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-long-arrow-alt-right"></i></div>
+        <div class="flow-step success">
+            <i class="fas fa-check-circle"></i>
+            <p>Final Output</p>
+        </div>
+    </div>
+    <div class="heading" style="margin-top: 50px;">
+        <h6>Decision <span>Thinking</span> 🧠</h6>
+    </div>
+    <div class="decision-grid">
+        <div class="decision-card">
+            <div class="badge">Why JS over Python?</div>
+            <h3>Dynamic Interaction</h3>
+            <p>I chose JavaScript because of its non-blocking I/O and seamless integration with HTML/CSS, which is crucial for high-performance web UIs.</p>
+        </div>
+        <div class="decision-card">
+            <div class="badge">Why API over Manual Logic?</div>
+            <h3>Scalability & Speed</h3>
+            <p>Using APIs allows for modular code. It makes the system faster by offloading heavy tasks to specialized servers, ensuring the UI remains smooth.</p>
+        </div>
+    </div>
+
+
+    
+</section>
+<section id="aks-growth-box-unique" class="growth-section">
+    <div class="aks-graph-card">
+        <h5 class="aks-chart-label">↗️ Learning Progress</h5>
+        <div class="aks-svg-wrapper">
+            <svg viewBox="0 0 500 180" preserveAspectRatio="xMidYMid meet">
+                <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+                    <line x1="0" y1="40" x2="500" y2="40" /><line x1="0" y1="80" x2="500" y2="80" />
+                    <line x1="0" y1="120" x2="500" y2="120" /><line x1="0" y1="160" x2="500" y2="160" />
+                </g>
+                <path class="aks-line-path" 
+                      d="M20,160 Q120,140 150,120 T280,80 T400,40 T480,15" 
+                      fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" />
+                <circle cx="20" cy="160" r="4" fill="#fff" class="aks-point" />
+                <circle cx="150" cy="120" r="4" fill="#fff" class="aks-point" />
+                <circle cx="280" cy="80" r="4" fill="#fff" class="aks-point" />
+                <circle cx="480" cy="15" r="4" fill="#fff" class="aks-point" />
+            </svg>
+        </div>
+        <div class="aks-month-labels">
+            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span>
+        </div>
+<div class="stats-dashboard" data-aos="fade-up">
+    <div class="stats-header">
+        <div class="status-indicator">
+            <span class="pulse-dot"></span>
+            Live Analytics
+        </div>
+        <h6>Portfolio Performance 📊</h6>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-eye"></i></div>
+            <div class="stat-data">
+                <h2 id="total-visits">1,248</h2>
+                <p>Total Reach</p>
+            </div>
+        </div>
+        <div class="stat-card highlight">
+            <div class="stat-icon"><i class="fas fa-user-clock"></i></div>
+            <div class="stat-data">
+                <h2 id="live-users">05</h2>
+                <p>Developers Online</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-code-branch"></i></div>
+            <div class="stat-data">
+                <h2 id="repo-stars">42</h2>
+                <p>GitHub Stars</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="ai-architect-container" style="
+    max-width: 600px; 
+    margin: 40px auto; 
+    background: rgba(10, 10, 10, 0.8) !important; 
+    backdrop-filter: blur(15px) !important; 
+    border: 1px solid rgba(59, 130, 246, 0.3) !important; 
+    border-radius: 20px; 
+    padding: 25px; 
+    font-family: 'Inter', sans-serif; 
+    color: white;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+        <div style="width: 12px; height: 12px; background: #3b82f6; border-radius: 50%; box-shadow: 0 0 15px #3b82f6; animation: pulse 2s infinite;"></div>
+        <h3 style="margin: 0; font-size: 18px; letter-spacing: 1px; color: #3b82f6;">SYSTEM ARCHITECT AI</h3>
+    </div>
+    <div style="position: relative; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 5px; border: 1px solid rgba(255,255,255,0.1);">
+        <input type="text" id="ai-user-query" placeholder="Build a food delivery app..." style="
+            width: 80%; 
+            background: transparent; 
+            border: none; 
+            color: white; 
+            padding: 12px; 
+            outline: none; 
+            font-size: 14px;
+        " onkeypress="if(event.key === 'Enter') startAIAnalysis()">
+        <button onclick="startAIAnalysis()" style="
+            position: absolute; 
+            right: 8px; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            background: #3b82f6; 
+            color: white; 
+            border: none; 
+            padding: 8px 18px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: bold;
+            transition: 0.3s;
+        ">SCAN</button>
+    </div>
+    <div id="ai-result-panel" style="display: none; margin-top: 25px; animation: fadeIn 0.5s ease;">
+        <div id="ai-status-msg" style="font-size: 11px; color: #888; margin-bottom: 15px; font-family: monospace;"></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div style="background: rgba(59, 130, 246, 0.05); padding: 12px; border-radius: 10px; border-left: 3px solid #3b82f6;">
+                <div style="font-size: 10px; color: #3b82f6; margin-bottom: 5px; font-weight: bold;">FRONTEND</div>
+                <div id="res-front" style="font-size: 13px; font-weight: 600;">--</div>
+            </div>
+            <div style="background: rgba(34, 197, 94, 0.05); padding: 12px; border-radius: 10px; border-left: 3px solid #22c55e;">
+                <div style="font-size: 10px; color: #22c55e; margin-bottom: 5px; font-weight: bold;">BACKEND</div>
+                <div id="res-back" style="font-size: 13px; font-weight: 600;">--</div>
+            </div>
+            <div style="background: rgba(241, 196, 15, 0.05); padding: 12px; border-radius: 10px; border-left: 3px solid #f1c40f;">
+                <div style="font-size: 10px; color: #f1c40f; margin-bottom: 5px; font-weight: bold;">DATABASE</div>
+                <div id="res-db" style="font-size: 13px; font-weight: 600;">--</div>
+            </div>
+            <div style="background: rgba(168, 85, 247, 0.05); padding: 12px; border-radius: 10px; border-left: 3px solid #a855f7;">
+                <div style="font-size: 10px; color: #a855f7; margin-bottom: 5px; font-weight: bold;">DEPLOYMENT</div>
+                <div id="res-deploy" style="font-size: 13px; font-weight: 600;">--</div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+<script>
+function startAIAnalysis() {
+    const query = document.getElementById('ai-user-query').value.toLowerCase();
+    const panel = document.getElementById('ai-result-panel');
+    const status = document.getElementById('ai-status-msg');
+    if (!query) return alert("Bhai, idea toh dalo!");
+    panel.style.display = "block";
+    status.innerText = "> INITIALIZING NEURAL SCAN...";
+    document.getElementById('res-front').innerText = "...";
+    document.getElementById('res-back').innerText = "...";
+    document.getElementById('res-db').innerText = "...";
+    document.getElementById('res-deploy').innerText = "...";
+    setTimeout(() => {
+        status.innerText = "> MAPPING SYSTEM ARCHITECTURE...";
+        setTimeout(() => {
+            let data = { f: "React / Next.js", b: "Node.js / Express", d: "PostgreSQL", l: "Vercel / AWS" };
+            if (query.includes("chat") || query.includes("messaging")) {
+                data = { f: "Flutter / Socket.io", b: "Node.js (Real-time)", d: "MongoDB / Redis", l: "DigitalOcean" };
+            } else if (query.includes("ecommerce") || query.includes("shop")) {
+                data = { f: "Next.js (SEO Ready)", b: "Django / Python", d: "PostgreSQL", l: "AWS / Stripe API" };
+            } else if (query.includes("school") || query.includes("college")) {
+                data = { f: "Bootstrap / React", b: "Django / PHP", d: "MySQL / PostgreSQL", l: "Hostinger / Heroku" };
+            } else if (query.includes("portfolio") || query.includes("website")) {
+                data = { f: "HTML5 / GSAP / AOS", b: "No Backend Needed", d: "JSON / Firebase", l: "Netlify / Github Pages" };
+            } else if (query.includes("ai") || query.includes("bot")) {
+                data = { f: "React / Tailwind", b: "FastAPI / Python", d: "Vector DB (Pinecone)", l: "Google Cloud" };
+            }
+            document.getElementById('res-front').innerText = data.f;
+            document.getElementById('res-back').innerText = data.b;
+            document.getElementById('res-db').innerText = data.d;
+            document.getElementById('res-deploy').innerText = data.l;
+            status.innerText = "> ANALYSIS COMPLETE. STACK OPTIMIZED.";
+        }, 800);
+    }, 500);
+}
+</script>
+<section class="map-section">
+    <h2>📍 My Location</h2>
+    <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps?q=Anand+Lok+Colony,+Chinhat,+Lucknow,+Uttar+Pradesh+226028&output=embed"
+            allowfullscreen=""
+            loading="lazy">
+        </iframe>
+    </div>
+    <p class="address">
+        Anand Lok Colony, Chinhat, Semra, Lucknow - 226028
+    </p>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+document.addEventListener('keydown', function(e) {
+    const termInput = document.getElementById('final-input');
+    const termOutput = document.getElementById('text-output');
+    if (e.target === termInput && e.key === 'Enter') {
+        const cmd = termInput.value.toLowerCase().trim();
+        const p = document.createElement('p');
+        p.innerHTML = `<span style="color: #60a5fa">anand@soni:~$</span> ${termInput.value}`;
+        termOutput.appendChild(p);
+        const res = document.createElement('div');
+        res.style.margin = "5px 0 10px 0";
+        if (cmd === 'help') {
+            res.innerHTML = `<p style="color: #facc15">Available: about, skills, projects, clear</p>`;
+        } else if (cmd === 'clear') {
+            termOutput.innerHTML = '';
+            termInput.value = '';
+            return;
+        } else if (cmd !== "") {
+            res.innerHTML = `<p style="color: #ef4444">Command not found: ${cmd}</p>`;
+        }
+        termOutput.appendChild(res);
+        termInput.value = '';
+        const displayBody = document.getElementById('display-body');
+        if(displayBody) displayBody.scrollTop = displayBody.scrollHeight;
+    }
+});
+window.makeSnap = async function() {
+    console.log("Generating Snap...");
+    const captureArea = document.getElementById('final-capture');
+    if (!captureArea) {
+        alert("Bhai, 'final-capture' ID nahi mili! HTML check karo.");
+        return;
+    }
+    if (typeof html2canvas === 'undefined') {
+        alert("Library load ho rahi hai, 2 second baad firse try karo!");
+        return;
+    }
+    try {
+        const canvas = await html2canvas(captureArea, {
+            backgroundColor: null,
+            scale: 2,
+            useCORS: true
+        });
+        const imgData = canvas.toDataURL("image/png");
+        const link = document.createElement('a');
+        link.href = imgData;
+        link.download = 'Anand-DevSnap.png';
+        link.click();
+        console.log("Success!");
+    } catch (error) {
+        console.error("Snap Error:", error);
+        alert("Error: " + error.message);
+    }
+};
+</script>
+<section id="terminal" class="terminal-section container">
+    <div class="heading">
+        <h4>System <span>Access</span> 💻</h4>
+    </div>
+    <div class="aks-terminal-window" onclick="document.getElementById('final-input').focus();">
+        <div class="terminal-header">
+            <div class="terminal-buttons">
+                <span class="btn-dot close"></span>
+                <span class="btn-dot minimize"></span>
+                <span class="btn-dot maximize"></span>
+            </div>
+            <div class="terminal-title">anand@soni: ~/portfolio</div>
+        </div>
+        <div class="terminal-body" id="display-body">
+            <div id="text-output">
+                <p class="sys-msg">● Welcome to AKS Command Center v2.0</p>
+                <p class="sys-hint">Type <span class="highlight">'help'</span> to see what I can do.</p>
+            </div>
+            <div class="input-line">
+                <span class="prompt-user">anand@soni</span>
+                <span class="prompt-sep">:</span>
+                <span class="prompt-dir">~</span>
+                <span class="prompt-char">$</span>
+                <input type="text" id="final-input"
+            </div>
+        </div>
+    </div>
+</section>
+<section id="contact" class="contact-section">
+    <div class="feedback-card" data-aos="zoom-in">
+        <h2>Feedback & Suggestion 💡</h2>
+        <p class="sub-text">Send suggestions directly to Gmail.</p>
+        <form id="contactForm">
+            <input type="text" name="from_name" placeholder="Naam" required>
+            <input type="email" name="from_email" placeholder="Email" required>
+            <textarea name="message" placeholder="There is something lacking in the website, tell me here to become better." rows="4" required></textarea>
+            <button type="submit" class="submit-btn">
+                Submit Feedback <i class="fas fa-paper-plane"></i>
+                <div id="successMessage" class="success-msg">
+  ✅ Message Sent Successfully!
+</div>
+            </button>
+        </form>
+<div class="github-activity-banner">
+    <div class="github-content">
+        <i class="fab fa-github"></i>
+        <span id="github-text">Fetching latest activity...</span>
+    </div>
+</div>
+<button id="gravity-trigger" onclick="startTheChaos()" style="
+    position: fixed; 
+    bottom: 25px; 
+    right: 25px; /* Best Position for UI Balance */
+    z-index: 10000;
+    width: 48px; 
+    height: 48px; 
+    background: rgba(255, 71, 87, 0.1); 
+    color: #ff4757; 
+    border: 1.5px solid rgba(255, 71, 87, 0.5); 
+    border-radius: 12px; /* Square-ish Round look like iOS */
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(255, 71, 87, 0.2);
+" title="Break Reality">⚠️</button>
+<style>
+    #gravity-trigger:hover { 
+        background: #ff4757; 
+        color: white; 
+        transform: translateY(-5px) rotate(10deg); 
+        box-shadow: 0 15px 35px rgba(255, 71, 87, 0.4);
+    }
+    .shake-screen { animation: earthquake 0.12s infinite; }
+    @keyframes earthquake {
+        0% { transform: translate(0,0); }
+        25% { transform: translate(-3px, 2px); }
+        50% { transform: translate(3px, -2px); }
+        75% { transform: translate(-2px, -3px); }
+        100% { transform: translate(0,0); }
+    }
+    .falling-element {
+        position: fixed !important;
+        transition: transform 0.9s cubic-bezier(0.6, 0.04, 0.98, 0.33) !important;
+        pointer-events: none !important;
+        z-index: 9999 !important;
+    }
+</style>
+    <footer>
+        <p>© 2026 Anand Kumar Soni. All Rights Reserved.</p>
+    </footer>
+    <script src="Port.js"></script>
+</body>
+</html>
